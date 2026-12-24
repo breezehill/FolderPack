@@ -17,9 +17,9 @@ jobs:
       - name: 取 w64devkit
         shell: pwsh
         run: |
-          $url = 'https://github.com/skeeto/w64devkit/releases/download/v2.4.0/w64devkit-2.4.0.zip'
-          Invoke-WebRequest -Uri $url -OutFile w64devkit.zip
-          Expand-Archive w64devkit.zip -DestinationPath C:\ -Force
+          $url = 'https://github.com/skeeto/w64devkit/releases/download/v2.4.0/w64devkit-x64-2.4.0.7z.exe'
+          Invoke-WebRequest -Uri $url -OutFile w64devkit.exe
+          .\w64devkit.exe -y -o"C:\"
           C:\w64devkit\bin\g++.exe --version
 
       - name: 构建
