@@ -19,7 +19,7 @@ jobs:
         run: |
           $url = 'https://github.com/skeeto/w64devkit/releases/download/v2.4.0/w64devkit-x64-2.4.0.7z.exe'
           Invoke-WebRequest -Uri $url -OutFile w64devkit.exe
-          .\w64devkit.exe -y -o"C:\"
+          .\w64devkit.exe -y -oC:\
           C:\w64devkit\bin\g++.exe --version
 
       - name: 构建
