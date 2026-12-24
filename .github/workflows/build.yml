@@ -17,11 +17,12 @@ jobs:
       - name: 取 w64devkit
         shell: pwsh
         run: |
-          $url = 'https://github.com/skeeto/w64devkit/releases/download/v2.4.0/w64devkit-x64-2.4.0.7z.exe'
+          # v2.10.0+ ships the i686-w64-mingw32-* multilib aliases the 32-bit stub needs.
+          $url = 'https://github.com/skeeto/w64devkit/releases/download/v2.12.1/w64devkit-x64-2.12.1.7z.exe'
           Invoke-WebRequest -Uri $url -OutFile w64devkit.exe
-          Write-Host "downloaded $((Get-Item w64devkit.exe).Length) bytes"
           & 'C:\Program Files\7-Zip\7z.exe' x -y -oC:\ w64devkit.exe
           C:\w64devkit\bin\g++.exe --version
+          C:\w64devkit\bin\i686-w64-mingw32-g++.exe --version
 
       - name: 构建
         shell: bash
