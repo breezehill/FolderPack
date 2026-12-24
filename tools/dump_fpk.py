@@ -3,6 +3,11 @@
 import struct
 import sys
 
+# Archive entry names may be non-ASCII even on an English-locale CI runner, where sys.stdout
+# defaults to cp1252 and would raise UnicodeEncodeError while printing them.
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
 FOOTER = struct.Struct('<IHHQQII')     # 32
 ARCH = struct.Struct('<IHHIIIQQQQQII')  # 68
 META = struct.Struct('<BBHIQQQQII')    # 48

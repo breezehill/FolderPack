@@ -117,6 +117,7 @@ if python "$ROOT/tools/dump_fpk.py" "$(W "$OUT/Raw.exe")" >"$OUT/raw-dump.log" 2
     fi
 else
     fail "dump_fpk failed"
+    tail -3 "$OUT/raw-dump.log"
 fi
 if run_sfx "$(W "$OUT/Raw.exe")" "$OUT/extract-raw" >"$OUT/run-raw.log" 2>&1; then
     pass "extracted"
@@ -153,6 +154,7 @@ expect_arch() {
     fi
     if ! python "$ROOT/tools/dump_fpk.py" "$(W "$exe")" >"$OUT/arch-$label-dump.log" 2>&1; then
         fail "$label: dump_fpk failed"
+        tail -3 "$OUT/arch-$label-dump.log"
         return
     fi
     local pe arch
