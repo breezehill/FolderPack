@@ -1,0 +1,30 @@
+# 构建产物
+/build/
+/FolderPack.exe
+/tests/sample/bin/hello.exe
+
+# 打包器的默认输出
+*_单文件.exe
+*_Setup.exe
+
+# tools/ 的源码进库，编出来的不进（build.sh 不构建它们）
+/tools/*.exe
+/tools/*.o
+
+# 本机调试时临时编出来的探针
+/tests/resprobe.exe
+
+# 编辑器与系统垃圾
+*.swp
+*.user
+*.suo
+.vs/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 本机素材与截图草稿：界面参照图、中间产物，都不该进库
+/docs/reference/
+/docs/*.bmp
+/docs/shot_*.png
+!/docs/screenshots/*.png

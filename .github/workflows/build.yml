@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 项目只用 w64devkit 一个工具链：同一份压缩包里既有 x86_64-w64-mingw32-*，
+      # 也有 32 位 stub 需要的 i686-w64-mingw32-*，不必再装别的东西。
+      - name: 取 w64devkit
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/skeeto/w64devkit/releases/download/v2.4.0/w64devkit-2.4.0.zip'
+          Invoke-WebRequest -Uri $url -OutFile w64devkit.zip
+          Expand-Archive w64devkit.zip -DestinationPath C:\ -Force
+          C:\w64devkit\bin\g++.exe --version
+
+      - name: 构建
+        shell: bash
+        env:
+          W64DEVKIT: C:/w64devkit
+        run: ./build.sh
+
+      - name: 端到端回归
+        shell: bash
+        run: ./tests/regress.sh
+
+      # extra.sh 会真的启动自解压程序、用 tasklist 看它有没有停在错误卡片上，
+      # 因此在没有交互桌面的 runner 上它比 regress.sh 更容易受环境影响。
+      - name: 补充检查
+        shell: bash
+        run: ./tests/extra.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FolderPack-win64
+          path: FolderPack.exe
+          if-no-files-found: error

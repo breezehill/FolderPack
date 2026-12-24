@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# 批处理必须 CRLF，否则 cmd 解析器会把行尾的 LF 当成内容的一部分
+*.bat text eol=crlf
+
+# 二进制：不要让 git 试图合并或转换
+*.ico binary
+*.png binary
+*.bin binary

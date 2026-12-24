@@ -1,0 +1,47 @@
+// Resources of the builder tool itself. The extractor stub is carried as RCDATA 101 and is
+// written out verbatim at the head of every package. RCDATA 103 is the same extractor built for
+// 32-bit Windows: a package has to open on the machine it is handed to, and which Windows can open
+// it is decided by the stub alone. RCDATA 102 is the WeChat account QR code shown on the About
+// card. The file is UTF-8 and carries Chinese text, hence the code page.
+#pragma code_page(65001)
+#include <windows.h>
+#include "version.h"
+
+1 ICON "app.ico"
+101 RCDATA "stub.exe"
+102 RCDATA "wechat_qr.png"
+103 RCDATA "stub32.exe"
+1 24 "app.manifest"
+
+// File properties of FolderPack.exe. Packages get their own copy: whatever the user picks in the
+// "Appearance" card, otherwise the properties of the program that runs after extraction.
+// The number comes from version.h so the header pill, this block and the About card cannot
+// disagree; app.manifest has to be edited by hand alongside it.
+1 VERSIONINFO
+FILEVERSION    FPK_VERSION_MAJOR,FPK_VERSION_MINOR,FPK_VERSION_PATCH,FPK_VERSION_BUILD
+PRODUCTVERSION FPK_VERSION_MAJOR,FPK_VERSION_MINOR,FPK_VERSION_PATCH,FPK_VERSION_BUILD
+FILEFLAGSMASK  0x3fL
+FILEFLAGS      0x0L
+FILEOS         VOS_NT_WINDOWS32
+FILETYPE       VFT_APP
+FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "FolderPack"
+            VALUE "FileDescription",  "FolderPack - folder to single-file package builder"
+            VALUE "FileVersion",      FPK_VERSION_A4
+            VALUE "InternalName",     "FolderPack"
+            VALUE "LegalCopyright",   "Copyright (C) 2026  微信公众号：星火智运维"
+            VALUE "OriginalFilename", "FolderPack.exe"
+            VALUE "ProductName",      "FolderPack"
+            VALUE "ProductVersion",   FPK_VERSION_A4
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

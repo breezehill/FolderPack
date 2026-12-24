@@ -1,0 +1,4 @@
+// Compact logo: the stub's own icon is thrown away at pack time, when the package inherits the
+// icon of the program it launches. Only the small sizes are needed while the stub stands alone.
+1 ICON "stub.ico"
+1 24 "app.manifest"
